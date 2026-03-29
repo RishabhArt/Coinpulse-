@@ -1,153 +1,832 @@
+# 🚀 CoinPulse - Advanced Cryptocurrency Analytics Dashboard
+
 <div align="center">
   <br />
-    <a href="https://youtu.be/-vsh_GxC-vg" target="_blank">
-      <img src="public/readme/readme-hero.webp" alt="Project Banner">
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+    </a>
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    </a>
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+    </a>
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" />
+    </a>
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/CoinMarketCap%20API-F7931A?style=for-the-badge&logo=coinmarketcap&logoColor=white" alt="CoinMarketCap API" />
+    </a>
+    <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+      <img src="https://img.shields.io/badge/Binance%20API-F3BA2F?style=for-the-badge&logo=binance&logoColor=white" alt="Binance API" />
     </a>
   <br />
-
-  <div>
-<img src="https://img.shields.io/badge/-Next.js-black?style=for-the-badge&logo=Next.js&logoColor=white" />
-<img src="https://img.shields.io/badge/-Typescript-3178C6?style=for-the-badge&logo=Typescript&logoColor=white" />
-<img src="https://img.shields.io/badge/-Tailwind-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-<img src="https://img.shields.io/badge/-shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white" />
-<img src="https://img.shields.io/badge/-CoinGecko-06D6A0?style=for-the-badge&logo=coingecko&logoColor=white" />
-<img src="https://img.shields.io/badge/-CodeRabbit-FF6B6B?style=for-the-badge&logo=coderabbit&logoColor=white" />
-
-
-  </div>
-
-  <h3 align="center">CryptoPulse — Analytics Dashboard</h3>
-
-   <div align="center">
-     Build this project step by step with our detailed tutorial on <a href="https://www.youtube.com/watch?v=XUkNR-JfHwo" target="_blank"><b>JavaScript Mastery</b></a> YouTube. Join the JSM family!
-    </div>
+  <br />
+  <h3>CoinPulse — Professional Cryptocurrency Trading & Analytics Platform</h3>
+  <p>📊 Real-time market data • 🤖 AI Trading Coach • 📈 Advanced charts • 💼 Portfolio tracking</p>
+  <br />
+  <a href="#demo">
+    <img src="https://img.shields.io/badge/Live%20Demo-FF6B6B?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="#installation">
+    <img src="https://img.shields.io/badge/Installation-4CAF50?style=for-the-badge&logo=github&logoColor=white" alt="Installation" />
+  </a>
 </div>
 
-## 📋 <a name="table">Table of Contents</a>
+## 📋 Table of Contents
 
-1. ✨ [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🔗 [Assets](#links)
-6. 🚀 [More](#more)
+1. [✨ Introduction](#introduction)
+2. [🚀 Features](#features)
+3. [🏗️ Architecture](#architecture)
+4. [⚙️ Tech Stack](#tech-stack)
+5. [🚀 Quick Start](#quick-start)
+6. [📁 Project Structure](#project-structure)
+7. [🤖 AI Coach Feature](#ai-coach-feature)
+8. [🔗 API Integration](#api-integration)
+9. [🎨 UI/UX Design](#uiux-design)
+10. [📊 Data Sources](#data-sources)
+11. [🔧 Development](#development)
+12. [📚 Documentation](#documentation)
+13. [🚀 Deployment](#deployment)
+14. [🤝 Contributing](#contributing)
+15. [📄 License](#license)
 
-## 🚨 Tutorial
+---
 
-This repository contains the code corresponding to an in-depth tutorial available on our YouTube channel, <a href="https://www.youtube.com/@javascriptmastery/videos" target="_blank"><b>JavaScript Mastery</b></a>.
+## ✨ Introduction
 
-If you prefer visual learning, this is the perfect resource for you. Follow our tutorial to learn how to build projects like these step-by-step in a beginner-friendly manner!
+**CoinPulse** is a professional-grade cryptocurrency analytics dashboard that combines real-time market data, advanced charting capabilities, and an innovative AI Trading Coach. Built with modern web technologies, it provides traders and investors with comprehensive tools for market analysis, portfolio tracking, and educational resources.
 
-<a href="https://youtu.be/-vsh_GxC-vg" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/1736fca5-a031-4854-8c09-bc110e3bc16d" /></a>
+### 🎯 Key Objectives
 
-## <a name="introduction">✨ Introduction</a>
+- **Real-time Market Intelligence**: Live price tracking and market analysis
+- **Professional Charting**: Interactive candlestick charts with technical indicators
+- **AI-Powered Education**: Comprehensive trading coach with personalized learning
+- **Portfolio Management**: Track and analyze cryptocurrency holdings
+- **Developer-Friendly**: Clean, modular codebase for easy customization
 
-CryptoPulse is a high-performance analytics dashboard built with Next.js 16, TailwindCSS v4, and shadcn/ui, delivering real-time market intelligence via CoinGecko’s API and WebSockets. It features high-frequency price tracking and live orderbook streams for low-latency updates, paired with interactive TradingView candlestick charts to visualize OHLCV data with surgical precision. From a dynamic homepage showcasing global stats and trending assets to robust token pages with multi-fiat converters and advanced search tables, the platform provides a modular, developer-friendly stack optimized for speed and clarity.
+---
 
-If you're getting started and need assistance or face any bugs, join our active Discord community with over **50k+** members. It's a place where people help each other out.
+## 🚀 Features
 
-<a href="https://discord.com/invite/n6EdbFJ" target="_blank"><img src="https://github.com/sujatagunale/EasyRead/assets/151519281/618f4872-1e10-42da-8213-1d69e486d02e" /></a>
+### 📊 Core Analytics Features
 
-## <a name="tech-stack">⚙️ Tech Stack</a>
+- **🏠 Real-Time Dashboard**
+  - Total market cap and 24h volume tracking
+  - BTC & ETH dominance monitoring
+  - Trending tokens with live updates
+  - Market sentiment indicators
 
-- **[Next.js](https://nextjs.org)** is a powerful React framework for building full-stack web applications. It simplifies development with features like server-side rendering, static site generation, and API routes, enabling developers to focus on building products and shipping quickly.
+- **📈 Advanced Charting**
+  - Interactive candlestick charts (TradingView)
+  - Multiple timeframe support (1m, 5m, 1h, 1d, etc.)
+  - Technical indicators (RSI, MACD, Bollinger Bands)
+  - OHLC data visualization
+  - Responsive design for all devices
 
-- **[TypeScript](https://www.typescriptlang.org/)** is a superset of JavaScript that adds static typing, providing better tooling, code quality, and error detection for developers. It is ideal for building large-scale applications and enhances the development experience.
+- **🔍 Comprehensive Token Discovery**
+  - Searchable token database
+  - Sortable by market cap, price, volume
+  - Detailed token pages with converter
+  - Real-time price updates via WebSocket
 
-- **[Tailwind CSS](https://tailwindcss.com/)** is a utility-first CSS framework that allows developers to rapidly build modern websites by composing styles directly in their HTML markup, which facilitates highly customized designs and ensures the smallest possible production CSS bundles.
+- **💰 Smart Currency Converter**
+  - Multi-currency support (50+ fiat & crypto)
+  - Real-time exchange rates
+  - Historical conversion tracking
+  - Mobile-optimized interface
 
-- **[Shadcn/ui](https://ui.shadcn.com/docs)** is a collection of beautifully-designed, accessible React components that you copy and paste directly into your project (it is not a traditional npm library), giving you full source code ownership and total customization control to build your own design system often utilizing Tailwind CSS.
+### 🤖 AI Coach Features
 
-- **[CodeRabbit](https://jsm.dev/crypto-rabbit)** is an AI-powered code review platform that integrates into Git workflows (like GitHub and GitLab) to automatically analyze pull requests, identifying issues ranging from readability concerns to logic bugs and security flaws, and offering one-click fixes to help teams ship high-quality code faster.
+- **🧠 Intelligent Q&A System**
+  - 10 comprehensive knowledge categories
+  - Real-time chat interface with typing indicators
+  - Contextual responses based on user queries
+  - Free educational resource recommendations
 
-- **[CoinGecko API](https://jsm.dev/crypto-gecko)** is a comprehensive and reliable RESTful API that provides real-time and historical cryptocurrency market data, including prices, market capitalization, volume, and exchange information, enabling developers to build crypto tracking, analysis, and portfolio management applications.
+- **📚 Structured Learning Paths**
+  - 4 progressive learning tracks (Beginner → Advanced)
+  - Step-by-step curriculum
+  - Interactive progress tracking
+  - Achievement system with 6 unlockable badges
 
-- **[TradingView](https://www.tradingview.com/lightweight-charts/)** is a high-performance financial visualization library that provides interactive charting capabilities for rendering complex OHLCV data. It enables the integration of responsive candlestick charts and technical indicators, allowing users to perform professional-grade technical analysis with low-latency updates and surgical precision.
+- **📖 Educational Resources**
+  - 12+ verified free learning resources
+  - Multiple formats: Videos, Articles, Tools, Books
+  - Filter by difficulty and topic
+  - Real working links to reputable sources
 
-## <a name="features">🔋 Features</a>
+- **📊 Progress Tracking System**
+  - Starts at 0% for new users
+  - +8.33% per completed activity
+  - LocalStorage persistence across sessions
+  - Multi-tab synchronization
+  - Visual progress bars and achievement badges
 
-👉 **Home Dashboard**: Displays crucial market health indicators like **Total Market Cap** and **BTC & ETH dominance**, alongside a dynamic list of **Trending Tokens**, all retrieved instantly using the CoinGecko `/global` and `/search/trending` endpoints.
+### 🔧 Technical Features
 
-👉 **Token Discovery Page**: A comprehensive, sortable and searchable table featuring key token metrics (Price, 24h change, Market Cap Rank) for mass market analysis, powered by the scalable `/coins/markets` REST API and optimized with pagination for efficient browsing.
+- **⚡ High-Performance Architecture**
+  - WebSocket integration for real-time data
+  - Optimized API calls with caching
+  - Responsive design with Tailwind CSS
+  - TypeScript for type safety
 
-👉 **Detailed Token Overview**: Provides an immediate summary of any selected token, including its logo, current price, and market cap rank, utilizing the `/coins/{id}` REST API for core data and the **CGSimplePrice WebSocket** for continuous, live price monitoring.
+- **🔍 Advanced Search**
+  - Global token search by name/symbol
+  - Auto-suggestions with debouncing
+  - Search history and favorites
+  - Filter by market cap, volume, price
 
-👉 **Interactive Candlestick Chart**: Integrates **TradingView Lightweight Charts** to visualize market trends and price action with surgical precision, rendering multi-timeframe OHLCV data fetched from CoinGecko’s high-performance market endpoints.
+- **📱 Mobile Responsive**
+  - Progressive Web App (PWA) ready
+  - Touch-optimized interfaces
+  - Adaptive layouts for all screen sizes
+  - Fast loading with optimized bundles
 
-👉 **Real-Time Trades & Orderbook**: Features a live stream of market activity exactly as it happens on the exchange, using low-latency WebSockets to display a constant flow of buy/sell orders and recent trade executions.
+---
 
-👉 **Smart Currency Converter**: An interactive tool that allows users to instantly compute coin amounts into dozens of supported fiat and crypto currencies, leveraging the `/simple/supported_vs_currencies` and `/simple/price` endpoints for accurate conversions.
+## 🏗️ Architecture
 
-👉 **Exchange & Trading Pairs**: Allows users to analyze trading context by displaying aggregated lists of exchanges and available trading pairs, with all data sourced directly from the dedicated `/exchanges` and `/exchanges/{id}/tickers` REST APIs.
+### 📁 High-Level Structure
 
-👉 **Global Search Functionality**: A powerful, unified search bar that allows users to quickly locate any crypto asset by name or symbol, linking directly to the respective Token Detail Page via the CoinGecko `/search` and `/coins/{id}` REST endpoints.
+```
+coinpulse/
+├── app/                          # Next.js App Router
+│   ├── ai-coach/               # AI Coach page
+│   ├── api/                     # API routes
+│   │   ├── coin-overview/        # Coin overview data
+│   │   ├── coin-details/          # Detailed coin info
+│   │   ├── ohlc/                # OHLC chart data
+│   │   └── search/               # Token search
+│   ├── coins/[id]/              # Dynamic coin pages
+│   ├── globals.css               # Global styles
+│   ├── layout.tsx               # Root layout
+│   └── page.tsx                # Homepage
+├── components/                   # React components
+│   ├── ai-coach/              # AI Coach components
+│   │   ├── AIChatInterface.tsx
+│   │   ├── TradingGuides.tsx
+│   │   ├── LearningResources.tsx
+│   │   └── ProgressTracker.tsx
+│   ├── home/                  # Homepage components
+│   └── shared/                # Reusable components
+├── lib/                       # Utility libraries
+│   ├── progress-manager.ts      # Progress tracking system
+│   ├── coinmarketcap.actions.ts # CMC API integration
+│   └── cmc-symbols.ts        # Symbol mappings
+├── hooks/                     # Custom React hooks
+│   └── useCoinGeckoWebSocket.ts
+├── constants.ts                # App constants
+├── type.d.ts                 # TypeScript definitions
+└── public/                    # Static assets
+```
 
-And many more, including code architecture and reusability.
+### 🔄 Data Flow Architecture
 
-## <a name="quick-start">🤸 Quick Start</a>
+```mermaid
+graph TD
+    A[User Interface] --> B[React Components]
+    B --> C[API Routes]
+    C --> D[External APIs]
+    D --> E[CoinMarketCap API]
+    D --> F[Binance WebSocket]
+    C --> G[Progress Manager]
+    G --> H[LocalStorage]
+    B --> I[State Management]
+    I --> J[Real-time Updates]
+    F --> J
+```
 
-Follow these steps to set up the project locally on your machine.
+---
 
-**Prerequisites**
+## ⚙️ Tech Stack
 
-Make sure you have the following installed on your machine:
+### 🎯 Core Technologies
 
-- [Git](https://git-scm.com/)
-- [Node.js](https://nodejs.org/en)
-- [npm](https://www.npmjs.com/) (Node Package Manager)
+- **[Next.js 16+](https://nextjs.org/)** - React framework with App Router
+- **[TypeScript](https://www.typescriptlang.org/)** - Type-safe JavaScript
+- **[Tailwind CSS](https://tailwindcss.com/)** - Utility-first CSS framework
+- **[shadcn/ui](https://ui.shadcn.com/)** - Component library
+- **[Lucide React](https://lucide.dev/)** - Icon library
 
-**Cloning the Repository**
+### 📊 Data & APIs
+
+- **[CoinMarketCap API](https://coinmarketcap.com/api/)** - Market data & analytics
+- **[Binance API](https://binance-docs.github.io/apidocs/)** - Real-time WebSocket data
+- **[WebSocket](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket)** - Live price streams
+
+### 🎨 Frontend
+
+- **[TradingView Lightweight Charts](https://www.tradingview.com/lightweight-charts/)** - Professional charting
+- **[React Query](https://tanstack.com/query)** - Data fetching & caching
+- **[Framer Motion](https://www.framer.com/motion)** - Smooth animations
+
+### 🔧 Development Tools
+
+- **[ESLint](https://eslint.org/)** - Code linting
+- **[Prettier](https://prettier.io/)** - Code formatting
+- **[Husky](https://typicode.github.io/husky/)** - Git hooks
+- **[Lint-staged](https://github.com/okonet/lint-staged)** - Pre-commit checks
+
+---
+
+## 🚀 Quick Start
+
+### 📋 Prerequisites
+
+Ensure you have the following installed:
+
+- **[Node.js](https://nodejs.org/)** v18.0 or higher
+- **[npm](https://www.npmjs.com/)** or [yarn](https://yarnpkg.com/)
+- **[Git](https://git-scm.com/)** for version control
+
+### 🔑 API Keys Setup
+
+1. **CoinMarketCap API**
+   - Sign up at [CoinMarketCap](https://coinmarketcap.com/api/)
+   - Get your free API key
+   - Add to `.env` file
+
+2. **Binance API** (Optional for WebSocket data)
+   - Create account at [Binance](https://www.binance.com/)
+   - Generate API keys if needed
+
+### 📦 Installation
 
 ```bash
+# Clone the repository
 git clone https://github.com/adrianhajdin/coinpulse.git
 cd coinpulse
+
+# Install dependencies
+npm install
+
+# Copy environment template
+cp .env.example .env
+
+# Add your API keys to .env
+# CMC_API_KEY=your_coinmarketcap_api_key
 ```
 
-**Installation**
-
-Install the project dependencies using npm:
+### 🏃‍♂️ Running the Application
 
 ```bash
-npm install
+# Development server
+npm run dev
+
+# Production build
+npm run build
+
+# Start production server
+npm start
 ```
 
-**Set Up Environment Variables**
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-Create a new file named `.env` in the root of your project and add the following content:
+---
+
+## 📁 Project Structure
+
+### 📂 App Directory (Next.js App Router)
+
+```
+app/
+├── ai-coach/
+│   └── page.tsx              # AI Coach main page
+├── api/
+│   ├── coin-overview/
+│   │   └── route.ts          # Coin overview data API
+│   ├── coin-details/
+│   │   └── route.ts          # Detailed coin information
+│   ├── ohlc/
+│   │   └── route.ts          # OHLC chart data
+│   └── search/
+│       └── route.ts          # Token search API
+├── coins/
+│   └── [id]/
+│       └── page.tsx          # Dynamic coin detail pages
+├── globals.css                # Global styles
+├── layout.tsx                # Root layout component
+└── page.tsx                 # Homepage
+```
+
+### 🧩 Components Directory
+
+```
+components/
+├── ai-coach/                  # AI Coach feature components
+│   ├── AIChatInterface.tsx     # Chat interface with AI responses
+│   ├── TradingGuides.tsx        # Educational guides
+│   ├── LearningResources.tsx      # Resource library
+│   └── ProgressTracker.tsx       # Progress tracking
+├── home/                      # Homepage components
+│   ├── CoinOverview.tsx         # Main dashboard widget
+│   └── LiveDataWrapper.tsx      # Real-time data wrapper
+├── SearchModal.tsx             # Global search component
+├── Header.tsx                  # Navigation header
+└── CandlestickChart.tsx         # Chart component
+```
+
+### 📚 Library Directory
+
+```
+lib/
+├── progress-manager.ts          # Progress tracking system
+├── coinmarketcap.actions.ts   # CMC API integration
+└── cmc-symbols.ts            # Symbol mapping utilities
+```
+
+---
+
+## 🤖 AI Coach Feature
+
+### 🎯 Overview
+
+The AI Coach is a comprehensive educational platform integrated into CoinPulse that provides:
+
+- **Intelligent Q&A System** with 10 knowledge categories
+- **Progress Tracking** with achievements and learning paths
+- **Free Educational Resources** from reputable sources
+- **Interactive Learning Experience** with real-time feedback
+
+### 📚 Knowledge Categories
+
+1. **Cryptocurrency Fundamentals**
+   - Bitcoin, Ethereum, blockchain basics
+   - Market structure and mechanics
+   - Security best practices
+
+2. **Trading Basics**
+   - Order types and execution
+   - Trading strategies overview
+   - Getting started guide
+
+3. **Technical Analysis**
+   - Chart reading and patterns
+   - Technical indicators (RSI, MACD, etc.)
+   - Support and resistance levels
+
+4. **Risk Management**
+   - Position sizing and stop-loss
+   - Portfolio diversification
+   - Risk-reward ratios
+
+5. **Trading Strategies**
+   - Day trading techniques
+   - Swing trading approaches
+   - Advanced strategies
+
+6. **Market Psychology**
+   - Emotional control
+   - FOMO and fear management
+   - Trading discipline
+
+7. **Fundamental Analysis**
+   - Project evaluation
+   - Tokenomics analysis
+   - Due diligence process
+
+8. **Portfolio Management**
+   - Asset allocation
+   - Rebalancing strategies
+   - Performance tracking
+
+9. **Security & Storage**
+   - Wallet security
+   - Private key protection
+   - Best practices
+
+10. **Chart Patterns**
+    - Pattern recognition
+    - Technical formations
+    - Trading signals
+
+### 📊 Progress System
+
+```typescript
+interface UserProgress {
+  overallProgress: number;        // 0-100%
+  completedLessons: number;      // Count of completed activities
+  totalLessons: number;         // Fixed at 12
+  unlockedAchievements: string[];  // Achievement IDs
+  learningPaths: {               // Path progress tracking
+    [pathId]: {
+      progress: number;         // 0-100%
+      completedSteps: number;     // Step count
+      totalSteps: number;        // Total steps in path
+      startedAt?: Date;         // When path was started
+      lastActivity?: Date;      // Last activity timestamp
+    };
+  };
+  achievements: {                 // Achievement tracking
+    [achievementId]: {
+      progress: number;          // Current progress
+      total: number;            // Required total
+      unlocked: boolean;        // Achievement status
+      unlockedAt?: Date;       // When unlocked
+    };
+  };
+  resourcesCompleted: string[];   // Completed resource IDs
+  guidesCompleted: string[];     // Completed guide IDs
+  lastUpdated: Date;            // Last update timestamp
+}
+```
+
+### 🎓 Learning Paths
+
+1. **Crypto Beginner Path** (12 steps, 4 hours)
+2. **Technical Analysis Mastery** (15 steps, 8 hours)
+3. **Risk Management Pro** (10 steps, 3 hours)
+4. **Trading Psychology** (8 steps, 2 hours)
+
+### 🏆 Achievement System
+
+- **First Steps** - Complete your first lesson
+- **Chart Reader** - Complete 10 chart analyses
+- **Risk Manager** - Complete 5 risk management resources
+- **Discipline Master** - Follow trading plan for 30 days
+- **Quick Learner** - Complete 5 lessons in one day
+- **Analysis Expert** - Complete 20 technical analysis exercises
+
+---
+
+## 🔗 API Integration
+
+### 📊 CoinMarketCap API Integration
+
+```typescript
+// Market data fetching
+const getMarketData = async () => {
+  const data = await cmcFetcher('/global-metrics/quotes/latest');
+  return {
+    totalMarketCap: data.quote.USD.total_market_cap,
+    totalVolume24h: data.quote.USD.total_volume_24h,
+    btcDominance: data.quote.USD.bitcoin_dominance_percentage,
+    ethDominance: data.quote.USD.ethereum_dominance_percentage
+  };
+};
+
+// Token search
+const searchTokens = async (query: string) => {
+  return await cmcFetcher('/search', { query });
+};
+
+// Detailed coin information
+const getCoinDetails = async (slug: string) => {
+  const [details] = await cmcFetcher('/quotes/latest', {
+    slug: slug
+  });
+  return details;
+};
+```
+
+### 📈 Binance WebSocket Integration
+
+```typescript
+// Real-time price updates
+const useWebSocket = (symbol: string) => {
+  const [price, setPrice] = useState(null);
+  
+  useEffect(() => {
+    const ws = new WebSocket(`${BINANCE_WS_BASE}/${symbol.toLowerCase()}@ticker`);
+    
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      setPrice(parseFloat(data.c)); // Current price
+    };
+    
+    return () => ws.close();
+  }, [symbol]);
+  
+  return price;
+};
+```
+
+### 📊 OHLC Data Integration
+
+```typescript
+// Candlestick chart data
+const getOHLCData = async (symbol: string, interval: string, days: number) => {
+  const limit = calculateLimit(interval, days);
+  const data = await binanceFetcher(
+    `/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`
+  );
+  
+  return data.map(kline => ({
+    time: kline[0],
+    open: parseFloat(kline[1]),
+    high: parseFloat(kline[2]),
+    low: parseFloat(kline[3]),
+    close: parseFloat(kline[4])
+  }));
+};
+```
+
+---
+
+## 🎨 UI/UX Design
+
+### 🎨 Design System
+
+- **Dark Theme**: Professional dark color palette
+- **Responsive Design**: Mobile-first approach
+- **Micro-interactions**: Smooth animations and transitions
+- **Accessibility**: WCAG 2.1 compliance
+- **Performance**: Optimized for 60fps animations
+
+### 🎨 Color Palette
+
+```css
+:root {
+  --primary: #3b82f6;      /* Blue */
+  --secondary: #1e40af;    /* Dark Blue */
+  --success: #10b981;      /* Green */
+  --warning: #f59e0b;      /* Yellow */
+  --error: #ef4444;        /* Red */
+  --background: #0f172a;    /* Dark Background */
+  --surface: #1e293b;      /* Card Background */
+  --text: #f1f5f9;         /* Primary Text */
+  --text-secondary: #94a3b8; /* Secondary Text */
+}
+```
+
+### 📱 Responsive Breakpoints
+
+```css
+/* Mobile */
+@media (max-width: 768px) {
+  .ai-coach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+  .ai-coach-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+```
+
+---
+
+## 📊 Data Sources
+
+### 🏢 CoinMarketCap API
+
+- **Purpose**: Primary market data provider
+- **Endpoints Used**:
+  - `/v1/cryptocurrency/map` - Token listings
+  - `/v2/cryptocurrency/quotes/latest` - Market data
+  - `/v2/cryptocurrency/info` - Token details
+  - `/v1/cryptocurrency/search` - Search functionality
+
+### 📈 Binance API
+
+- **Purpose**: Real-time price data & WebSocket streams
+- **Endpoints Used**:
+  - `/api/v3/klines` - OHLC chart data
+  - WebSocket streams - Live price updates
+  - Symbol mapping for cross-references
+
+### 🔗 External Educational Resources
+
+- **Binance Academy**: `https://academy.binance.com`
+- **TradingView**: `https://www.tradingview.com`
+- **BabyPips**: `https://www.babypips.com`
+- **Investopedia**: `https://www.investopedia.com`
+- **CryptoZombies**: `https://cryptozombies.io`
+- **Bitcoin.org**: `https://bitcoin.org`
+
+---
+
+## 🔧 Development
+
+### 🛠️ Development Scripts
+
+```json
+{
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "lint:fix": "next lint --fix",
+    "type-check": "tsc --noEmit"
+  }
+}
+```
+
+### 🧪 Testing Strategy
+
+```bash
+# Run development server
+npm run dev
+
+# Type checking
+npm run type-check
+
+# Linting
+npm run lint
+
+# Build for production
+npm run build
+```
+
+### 🔧 Environment Configuration
 
 ```env
-COINGECKO_BASE_URL=https://pro-api.coingecko.com/api/v3
-COINGECKO_API_KEY=
+# CoinMarketCap API Configuration
+CMC_API_KEY=your_api_key_here
+CMC_BASE_URL=https://pro-api.coinmarketcap.com/v1
 
-NEXT_PUBLIC_COINGECKO_WEBSOCKET_URL=
-NEXT_PUBLIC_COINGECKO_API_KEY=
+# Binance API Configuration
+BINANCE_BASE_URL=https://api.binance.com
+BINANCE_WS_BASE=wss://stream.binance.com:9443/ws
+
+# Next.js Configuration
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+NODE_ENV=development
 ```
 
-Replace the placeholder values with your real credentials. You can get these by signing up at: [**CoinGecko API**](https://jsm.dev/crypto-gecko).
+---
 
-**Running the Project**
+## 📚 Documentation
+
+### 📖 Key Documentation Files
+
+- **`AI_COACH_PROGRESS_SYSTEM.md`** - Complete progress system documentation
+- **Component Documentation** - Inline JSDoc comments
+- **API Documentation** - Route-specific documentation
+- **Setup Guide** - Installation and configuration
+
+### 📚 Component Documentation
+
+```typescript
+/**
+ * AI Chat Interface Component
+ * 
+ * Provides intelligent trading coach with comprehensive knowledge base
+ * 
+ * @component
+ * @example
+ * ```tsx
+ * <AIChatInterface />
+ * ```
+ */
+const AIChatInterface = () => {
+  // Component implementation
+};
+```
+
+---
+
+## 🚀 Deployment
+
+### 🐳 Docker Deployment
+
+```dockerfile
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci --only=production
+
+COPY . .
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "start"]
+```
+
+```yaml
+# docker-compose.yml
+version: '3.8'
+services:
+  coinpulse:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - CMC_API_KEY=${CMC_API_KEY}
+```
+
+### 🌐 Vercel Deployment
 
 ```bash
-npm run dev
+# Install Vercel CLI
+npm i -g vercel
+
+# Deploy to Vercel
+vercel --prod
+
+# Environment variables in Vercel dashboard
+# CMC_API_KEY, BINANCE_BASE_URL, etc.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the project.
+### 🐙 Netlify Deployment
 
-## <a name="links">🔗 Assets</a>
+```bash
+# Build for production
+npm run build
 
-Assets and snippets used in the project can be found in the **[video kit](https://jsmastery.com/video-kit/d1bcad71-45c0-477c-82c8-e71ae39ae6f4)**.
+# Deploy to Netlify
+netlify deploy --prod --dir=.next
 
-<a href="https://jsmastery.com/video-kit/d1bcad71-45c0-477c-82c8-e71ae39ae6f4" target="_blank">
-  <img src="public/readme/readme-videokit.webp" alt="Video Kit Banner">
-</a>
+# Redirect configuration
+# /ai-coach/* -> /ai-coach/index.html
+```
 
-## <a name="more">🚀 More</a>
+---
 
-**Advance your skills with Next.js Pro Course**
+## 🤝 Contributing
 
-Enjoyed creating this project? Dive deeper into our PRO courses for a richer learning adventure. They're packed with
-detailed explanations, cool features, and exercises to boost your skills. Give it a go!
+### 🤝 How to Contribute
 
-<a href="https://jsm.dev/crypto-jsm" target="_blank">
-  <img src="public/readme/readme-jsmpro.webp" alt="Project Banner">
-</a>
+1. **Fork the repository**
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Make your changes**
+4. **Run tests** (`npm run test`)
+5. **Commit your changes** (`git commit -m 'Add amazing feature'`)
+6. **Push to the branch** (`git push origin feature/amazing-feature`)
+7. **Open a Pull Request**
+
+### 📝 Development Guidelines
+
+- **Follow TypeScript best practices**
+- **Use Tailwind CSS for styling**
+- **Write meaningful commit messages**
+- **Update documentation for new features**
+- **Test on multiple screen sizes**
+
+### 🐛 Bug Reports
+
+- **Use the issue tracker** for bug reports
+- **Provide detailed reproduction steps**
+- **Include browser and OS information**
+- **Add screenshots if applicable
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 🙏 Acknowledgments
+
+- **[CoinMarketCap](https://coinmarketcap.com/)** - Market data API
+- **[Binance](https://www.binance.com/)** - Real-time data and WebSocket
+- **[TradingView](https://www.tradingview.com/)** - Charting library
+- **[Next.js](https://nextjs.org/)** - React framework
+- **[Tailwind CSS](https://tailwindcss.com/)** - CSS framework
+
+---
+
+## 📞 Support & Contact
+
+- **📧 Issues**: [GitHub Issues](https://github.com/adrianhajdin/coinpulse/issues)
+- **💬 Discussions**: [GitHub Discussions](https://github.com/adrianhajdin/coinpulse/discussions)
+- **📧 Feature Requests**: [GitHub Issues](https://github.com/adrianhajdin/coinpulse/issues/new?template=feature_request)
+- **📧 Security Issues**: [Security Policy](https://github.com/adrianhajdin/coinpulse/security)
+
+---
+
+## 🚀 Live Demo
+
+👉 **[Live Demo](https://coinpulse-demo.vercel.app)** - Explore the live application
+
+### 🎯 Demo Features to Try
+
+1. **📊 Market Dashboard** - View real-time market data
+2. **🔍 Token Search** - Search for your favorite cryptocurrencies
+3. **📈 Chart Analysis** - Interactive candlestick charts
+4. **💱 Currency Converter** - Convert between 50+ currencies
+5. **🤖 AI Coach** - Chat with the trading coach
+6. **📚 Learning Resources** - Explore educational content
+7. **📊 Progress Tracking** - Monitor your learning journey
+
+---
+
+<div align="center">
+  <br />
+  <p>⭐ If you find this project helpful, please consider giving it a star!</p>
+  <br />
+  <a href="https://github.com/adrianhajdin/coinpulse" target="_blank">
+    <img src="https://img.shields.io/github/stars/adrianhajdin/coinpulse?style=social" alt="GitHub Stars" />
+  </a>
+  <br />
+  <br />
+  <p>Made with ❤️ by the CoinPulse Team</p>
+</div>

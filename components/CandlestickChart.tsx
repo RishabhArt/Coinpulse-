@@ -9,7 +9,6 @@ import {
   PERIOD_CONFIG,
 } from '@/constants';
 import { CandlestickSeries, createChart, IChartApi, ISeriesApi } from 'lightweight-charts';
-import { fetcher } from '@/lib/coingecko.actions';
 import { convertOHLCData } from '@/lib/utils';
 
 const CandlestickChart = ({
@@ -36,12 +35,12 @@ const CandlestickChart = ({
     try {
       const { days, interval } = PERIOD_CONFIG[selectedPeriod];
 
-      const newData = await fetcher<OHLCData[]>(`/coins/${coinId}/ohlc`, {
-        vs_currency: 'usd',
-        days,
-        interval,
-        precision: 'full',
-      });
+      const response = await fetch(`/api/ohlc?coinId=${coinId}&days=${days}&interval=${interval}`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      
+      const newData = await response.json();
 
       startTransition(() => {
         setOhlcData(newData ?? []);

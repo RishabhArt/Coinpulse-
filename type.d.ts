@@ -194,6 +194,7 @@ interface CoinDetailsData {
       usd: number;
       [key: string]: number;
     };
+    current_price_full?: Record<string, number>;
     price_change_24h_in_currency: {
       usd: number;
     };
@@ -240,11 +241,13 @@ interface LiveCoinHeaderProps {
 }
 
 interface Category {
+  id: string;
   name: string;
-  top_3_coins: string[];
-  market_cap_change_24h: number;
   market_cap: number;
+  market_cap_change_24h: number;
   volume_24h: number;
+  top_3_coins: string[];
+  updated_at: string;
 }
 
 interface UseCoinGeckoWebSocketProps {

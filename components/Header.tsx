@@ -4,9 +4,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
+import SearchDropdown from '@/components/SearchModal';
 
 const Header = () => {
   const pathname = usePathname();
+
+  // Only show search on home page
+  const isHomePage = pathname === '/';
 
   return (
     <header>
@@ -26,7 +30,7 @@ const Header = () => {
             Home
           </Link>
 
-          <p>Search Modal</p>
+          {isHomePage && <SearchDropdown />}
 
           <Link
             href="/coins"
@@ -35,6 +39,15 @@ const Header = () => {
             })}
           >
             All Coins
+          </Link>
+
+          <Link
+            href="/ai-coach"
+            className={cn('nav-link', {
+              'is-active': pathname === '/ai-coach',
+            })}
+          >
+            AI Coach
           </Link>
         </nav>
       </div>

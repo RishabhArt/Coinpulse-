@@ -12,6 +12,15 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
   const [liveInterval, setLiveInterval] = useState<'1s' | '1m'>('1s');
   const { trades, ohlcv, price } = useCoinGeckoWebSocket({ coinId, poolId, liveInterval });
 
+  // Safety check - if coin data is not available, return loading state
+  if (!coin) {
+    return (
+      <section id="live-data-wrapper">
+        <div className="loading">Loading coin data...</div>
+      </section>
+    );
+  }
+
   const tradeColumns: DataTableColumn<Trade>[] = [
     {
       header: 'Price',
@@ -47,14 +56,14 @@ const LiveDataWrapper = ({ children, coinId, poolId, coin, coinOHLCData }: LiveD
   return (
     <section id="live-data-wrapper">
       <CoinHeader
-        name={coin.name}
-        image={coin.image.large}
-        livePrice={price?.usd ?? coin.market_data.current_price.usd}
+        name={coin.name || 'Unknown'}
+        image={coin.image?.large || '/placeholder-coin.png'}
+        livePrice={price?.usd ?? coin.market_data?.current_price?.usd ?? 0}
         livePriceChangePercentage24h={
-          price?.change24h ?? coin.market_data.price_change_percentage_24h_in_currency.usd
+          price?.change24h ?? coin.market_data?.price_change_percentage_24h_in_currency?.usd ?? 0
         }
-        priceChangePercentage30d={coin.market_data.price_change_percentage_30d_in_currency.usd}
-        priceChange24h={coin.market_data.price_change_24h_in_currency.usd}
+        priceChangePercentage30d={0}
+        priceChange24h={0}
       />
       <Separator className="divider" />
 

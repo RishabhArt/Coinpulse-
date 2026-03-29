@@ -1,153 +1,100 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
+import { CMC_SLUG_TO_SYMBOL } from '@/lib/cmc-symbols';
 
-const WS_BASE = `${process.env.NEXT_PUBLIC_COINGECKO_WEBSOCKET_URL}?x_cg_pro_api_key=${process.env.NEXT_PUBLIC_COINGECKO_API_KEY}`;
+const BINANCE_WS_BASE = 'wss://stream.binance.com:9443/ws';
+
+function getSymbol(coinId: string): string {
+  const sym = CMC_SLUG_TO_SYMBOL[coinId] || CMC_SLUG_TO_SYMBOL[coinId?.toLowerCase()];
+  return sym ? `${sym.toLowerCase()}usdt` : 'btcusdt';
+}
 
 export const useCoinGeckoWebSocket = ({
   coinId,
   poolId,
-  liveInterval,
+  liveInterval = '1s',
 }: UseCoinGeckoWebSocketProps): UseCoinGeckoWebSocketReturn => {
+  const symbol = getSymbol(coinId);
   const wsRef = useRef<WebSocket | null>(null);
-  const subscribed = useRef(<Set<string>>new Set());
 
   const [price, setPrice] = useState<ExtendedPriceData | null>(null);
   const [trades, setTrades] = useState<Trade[]>([]);
   const [ohlcv, setOhlcv] = useState<OHLCData | null>(null);
+  const [isConnected, setIsConnected] = useState(false);
 
-  const [isWsReady, setIsWsReady] = useState(false);
+  const connect = useCallback(() => {
+    if (wsRef.current?.readyState === WebSocket.OPEN) {
+      wsRef.current.close();
+    }
 
-  useEffect(() => {
-    const ws = new WebSocket(WS_BASE);
+    // Binance combined stream: ticker + trade
+    const streams = `${symbol}@miniTicker/${symbol}@trade`;
+    const ws = new WebSocket(`${BINANCE_WS_BASE}/${streams}`);
     wsRef.current = ws;
 
-    const send = (payload: Record<string, unknown>) => ws.send(JSON.stringify(payload));
+    ws.onopen = () => setIsConnected(true);
+    ws.onclose = () => setIsConnected(false);
+    ws.onerror = () => setIsConnected(false);
 
-    const handleMessage = (event: MessageEvent) => {
-      const msg: WebSocketMessage = JSON.parse(event.data);
+    ws.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(event.data);
 
-      if (msg.type === 'ping') {
-        send({ type: 'pong' });
-        return;
-      }
-      if (msg.type === 'confirm_subscription') {
-        const { channel } = JSON.parse(msg?.identifier ?? '');
+        // Binance miniTicker stream (24h stats + current price)
+        if (msg.e === '24hrMiniTicker') {
+          setPrice({
+            usd: parseFloat(msg.c),       // current price
+            coin: coinId,
+            price: parseFloat(msg.c),
+            change24h: ((parseFloat(msg.c) - parseFloat(msg.o)) / parseFloat(msg.o)) * 100,
+            marketCap: 0,                  // not in miniTicker
+            volume24h: parseFloat(msg.v) * parseFloat(msg.c),
+            timestamp: msg.E,
+          });
+        }
 
-        subscribed.current.add(channel);
-      }
-      if (msg.c === 'C1') {
-        setPrice({
-          usd: msg.p ?? 0,
-          coin: msg.i,
-          price: msg.p,
-          change24h: msg.pp,
-          marketCap: msg.m,
-          volume24h: msg.v,
-          timestamp: msg.t,
-        });
-      }
-      if (msg.c === 'G2') {
-        const newTrade: Trade = {
-          price: msg.pu,
-          value: msg.vo,
-          timestamp: msg.t ?? 0,
-          type: msg.ty,
-          amount: msg.to,
-        };
+        // Binance trade stream (individual trades)
+        if (msg.e === 'trade') {
+          const newTrade: Trade = {
+            price: parseFloat(msg.p),
+            amount: parseFloat(msg.q),
+            value: parseFloat(msg.p) * parseFloat(msg.q),
+            type: msg.m ? 's' : 'b',       // m=true means sell (maker), false=buy
+            timestamp: msg.T,
+          };
+          setTrades((prev) => [newTrade, ...prev].slice(0, 7));
 
-        setTrades((prev) => [newTrade, ...prev].slice(0, 7));
-      }
-      if (msg.ch === 'G3') {
-        const timestamp = msg.t ?? 0;
-
-        const candle: OHLCData = [
-          timestamp,
-          Number(msg.o ?? 0),
-          Number(msg.h ?? 0),
-          Number(msg.l ?? 0),
-          Number(msg.c ?? 0),
-        ];
-
-        setOhlcv(candle);
+          // Build live OHLCV candle from trades (1-minute buckets)
+          const now = Date.now();
+          const bucketTs = Math.floor(now / 60000) * 60000;
+          setOhlcv((prev) => {
+            const p = parseFloat(msg.p);
+            if (!prev || prev[0] !== bucketTs) {
+              return [bucketTs, p, p, p, p];
+            }
+            return [
+              bucketTs,
+              prev[1],                     // open stays same
+              Math.max(prev[2], p),         // high
+              Math.min(prev[3], p),         // low
+              p,                            // close = latest
+            ];
+          });
+        }
+      } catch {
+        // ignore parse errors
       }
     };
-
-    ws.onopen = () => setIsWsReady(true);
-
-    ws.onmessage = handleMessage;
-
-    ws.onclose = () => setIsWsReady(false);
-
-    ws.onerror = (error) => {
-      setIsWsReady(false);
-    };
-
-    return () => ws.close();
-  }, []);
+  }, [symbol, coinId]);
 
   useEffect(() => {
-    if (!isWsReady) return;
-    const ws = wsRef.current;
-    if (!ws) return;
-
-    const send = (payload: Record<string, unknown>) => ws.send(JSON.stringify(payload));
-
-    const unsubscribeAll = () => {
-      subscribed.current.forEach((channel) => {
-        send({
-          command: 'unsubscribe',
-          identifier: JSON.stringify({ channel }),
-        });
-      });
-
-      subscribed.current.clear();
+    connect();
+    return () => {
+      wsRef.current?.close();
+      wsRef.current = null;
     };
+  }, [connect]);
 
-    const subscribe = (channel: string, data?: Record<string, unknown>) => {
-      if (subscribed.current.has(channel)) return;
-
-      send({ command: 'subscribe', identifier: JSON.stringify({ channel }) });
-
-      if (data) {
-        send({
-          command: 'message',
-          identifier: JSON.stringify({ channel }),
-          data: JSON.stringify(data),
-        });
-      }
-    };
-
-    queueMicrotask(() => {
-      setPrice(null);
-      setTrades([]);
-      setOhlcv(null);
-
-      unsubscribeAll();
-
-      subscribe('CGSimplePrice', { coin_id: [coinId], action: 'set_tokens' });
-    });
-
-    const poolAddress = poolId.replace('_', ':') ?? '';
-
-    if (poolAddress) {
-      subscribe('OnchainTrade', {
-        'network_id:pool_addresses': [poolAddress],
-        action: 'set_pools',
-      });
-
-      subscribe('OnchainOHLCV', {
-        'network_id:pool_addresses': [poolAddress],
-        interval: liveInterval,
-        action: 'set_pools',
-      });
-    }
-  }, [coinId, poolId, isWsReady, liveInterval]);
-
-  return {
-    price,
-    trades,
-    ohlcv,
-    isConnected: isWsReady,
-  };
+  return { price, trades, ohlcv, isConnected };
 };

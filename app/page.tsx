@@ -13,7 +13,7 @@ const Page = async () => {
     <main className="main-container">
       <section className="home-grid">
         <Suspense fallback={<CoinOverviewFallback />}>
-          <CoinOverview />
+          <CoinOverview coinId="ethereum" />
         </Suspense>
 
         <Suspense fallback={<TrendingCoinsFallback />}>
