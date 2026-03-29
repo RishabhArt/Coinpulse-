@@ -35,7 +35,7 @@
 
 ## 📋 Table of Contents
 
-1. [✨ Introduction](#introduction)
+1. [✨ Introduction](##introduction)
 2. [🚀 Features](#features)
 3. [🏗️ Architecture](#architecture)
 4. [⚙️ Tech Stack](#tech-stack)
@@ -796,16 +796,13 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 📞 Support & Contact
 
-- **📧 Issues**: [GitHub Issues](https://github.com/adrianhajdin/coinpulse/issues)
-- **💬 Discussions**: [GitHub Discussions](https://github.com/adrianhajdin/coinpulse/discussions)
-- **📧 Feature Requests**: [GitHub Issues](https://github.com/adrianhajdin/coinpulse/issues/new?template=feature_request)
-- **📧 Security Issues**: [Security Policy](https://github.com/adrianhajdin/coinpulse/security)
+**Email id- rishabhshan7@gmail.com Or rishabh92056@gmail.com**
 
 ---
 
 ## 🚀 Live Demo
 
-👉 **[Live Demo](https://coinpulse-demo.vercel.app)** - Explore the live application
+👉 **[Live Demo]()** - Explore the live application
 
 ### 🎯 Demo Features to Try
 
@@ -828,5 +825,5 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
   </a>
   <br />
   <br />
-  <p>Made with ❤️ by the CoinPulse Team</p>
+  <p>Made with ❤️ by the Rishabh Shan</p>
 </div>
